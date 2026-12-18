@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyVIP Prototype — ดัชนีหน้าทั้งหมด</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  body { background: var(--bg-app); }
+  .fm-wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-4xl) var(--sp-xl) var(--sp-6xl); }
+  .fm-header { margin-bottom: var(--sp-4xl); }
+  .fm-header h1 { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--forest-900); }
+  .fm-header p { color: var(--ink-600); margin-top: var(--sp-sm); }
+  .fm-legend { display: flex; gap: var(--sp-lg); margin-top: var(--sp-lg); flex-wrap: wrap; }
+  .fm-legend span { display: inline-flex; align-items: center; gap: var(--sp-xs); font-size: var(--fs-text-xs); color: var(--ink-500); }
+  .fm-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .fm-group { margin-bottom: var(--sp-4xl); }
+  .fm-group h2 {
+    font-size: var(--fs-text-lg); font-weight: 700; color: var(--forest-900);
+    display: flex; align-items: center; gap: var(--sp-md);
+    margin-bottom: var(--sp-lg);
+    padding-bottom: var(--sp-sm); border-bottom: 1px solid var(--line);
+  }
+  .fm-phase-badge {
+    font-size: 11px; font-weight: 700; color: var(--gold-800);
+    background: var(--gold-100); padding: 2px 10px; border-radius: 999px;
+  }
+  .fm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-md); }
+  .fm-card {
+    display: flex; align-items: center; gap: var(--sp-md);
+    padding: var(--sp-lg); border-radius: var(--r-xl);
+    background: var(--bg-raised); border: 1px solid var(--line);
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+  .fm-card:hover { border-color: var(--gold-600); transform: translateY(-1px); }
+  .fm-card.is-ready { border-color: var(--olive-700); }
+  .fm-id {
+    font-size: 10px; font-weight: 700; color: var(--ink-400);
+    background: var(--bg-muted); border-radius: 6px; padding: 2px 6px; flex: 0 0 auto;
+  }
+  .fm-card.is-ready .fm-id { color: #fff; background: var(--olive-700); }
+  .fm-name { font-size: var(--fs-text-sm); font-weight: 600; color: var(--ink-900); flex: 1; }
+  .fm-status { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--line-strong); }
+  .fm-status.is-ready { background: var(--success); }
+  .fm-count { font-size: var(--fs-text-xs); color: var(--ink-500); font-weight: 400; margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="fm-wrap">
+
+  <div class="fm-header">
+    <h1>MoneyVIP — ดัชนีหน้าทั้งหมด</h1>
+    <p>Seller Prototype · 56 หน้า + 14 modal/sheet = 110 state · <a href="index.html#/styleguide" style="color:var(--forest-900);text-decoration:underline">เปิด Component Library →</a></p>
+    <div class="fm-legend">
+      <span><span class="fm-dot" style="background:var(--success)"></span> สร้างแล้ว — กดเข้าใช้งานได้จริง</span>
+      <span><span class="fm-dot" style="background:var(--line-strong)"></span> ยังไม่สร้าง — แสดงหน้า "อยู่ระหว่างการพัฒนา"</span>
+    </div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P0 · Foundation <span class="fm-phase-badge">พร้อมใช้งาน</span></h2>
+    <div class="fm-grid">
+      <a class="fm-card is-ready" href="index.html#/styleguide"><span class="fm-id">P0</span><span class="fm-name">Component Library</span><span class="fm-status is-ready"></span></a>
+    </div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P1 · Auth <span class="fm-phase-badge">24 state</span></h2>
+    <div class="fm-grid" id="grp-auth"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P2 · หน้าหลัก <span class="fm-phase-badge">8 state</span></h2>
+    <div class="fm-grid" id="grp-home"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P3 · ขายฝาก — ฟอร์ม 5 สเต็ป <span class="fm-phase-badge">14 state</span></h2>
+    <div class="fm-grid" id="grp-sell"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P4 · My Asset <span class="fm-phase-badge">11 state</span></h2>
+    <div class="fm-grid" id="grp-asset"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P5 · ชำระเงิน <span class="fm-phase-badge">12 state</span></h2>
+    <div class="fm-grid" id="grp-payment"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P6 · สัญญา <span class="fm-phase-badge">6 state</span></h2>
+    <div class="fm-grid" id="grp-contract"></div>
+  </div>
+
+  <div class="fm-group">
+    <h2>P7 · โปรไฟล์ <span class="fm-phase-badge">35 state</span></h2>
+    <div class="fm-grid" id="grp-profile"></div>
+  </div>
+
+</div>
+
+<script>
+  // Every destination from spec §4 — id, label, route.
+  const DATA = {
+    "grp-auth": [
+      ["A01","เข้าสู่ระบบ","/auth/login"],
+      ["A02","ยืนยัน OTP เข้าสู่ระบบ","/auth/login/otp"],
+      ["A03","สมัคร — เบอร์โทรศัพท์","/auth/register/phone"],
+      ["A04","สมัคร — OTP","/auth/register/otp"],
+      ["A05","สมัคร — ตั้งรหัสผ่าน","/auth/register/password"],
+      ["A06","สมัคร — ข้อมูลส่วนตัว","/auth/register/info"],
+      ["A07","สมัคร — แบบสอบถาม","/auth/register/survey"],
+      ["A08","สมัครสำเร็จ","/auth/register/success"],
+      ["A09","เงื่อนไขและข้อตกลง","/legal/terms"],
+      ["A10","นโยบายความเป็นส่วนตัว","/legal/privacy"],
+      ["F01","ลืมรหัสผ่าน — เบอร์โทรศัพท์","/forgot/phone"],
+      ["F02","ลืมรหัสผ่าน — OTP","/forgot/otp"],
+      ["F03","ตั้งรหัสผ่านใหม่","/forgot/new-password"],
+    ],
+    "grp-home": [
+      ["H01","หน้าหลัก","/home"],
+      ["H02","การแจ้งเตือน","/notifications"],
+      ["H03","สินเชื่อสินทรัพย์ขายฝาก","/loan-info"],
+      ["H04","คำนวณวงเงินเบื้องต้น","/calculator"],
+    ],
+    "grp-sell": [
+      ["S01","ข้อมูลเจ้าของทรัพย์","/sell/step-1"],
+      ["S02","สินทรัพย์ของคุณ","/sell/step-2"],
+      ["S03","เพิ่มรายละเอียด","/sell/step-3"],
+      ["S04","เพิ่มรูปภาพ","/sell/step-4"],
+      ["S05","ตรวจสอบข้อมูล","/sell/step-5"],
+      ["S06","ส่งข้อมูลสำเร็จ","/sell/success"],
+    ],
+    "grp-asset": [
+      ["M01","สินทรัพย์ของฉัน","/assets"],
+      ["M02","รายละเอียดประมูลสินทรัพย์","/assets/demo"],
+      ["M03","รายชื่อผู้ร่วมประมูล","/assets/demo/bidders"],
+      ["M04","แก้ไขสินทรัพย์สำเร็จ","/assets/demo/edit-success"],
+    ],
+    "grp-payment": [
+      ["P01","ชำระเงิน","/payment"],
+      ["P02","ข้อมูลสินเชื่อ","/payment/loan-info"],
+      ["P03","ชำระเงิน — อัปโหลดสลิป","/payment/pay"],
+      ["P04","ยืนยันข้อมูลการชำระเงิน","/payment/pay/confirm"],
+      ["P05","ชำระเงินสำเร็จ","/payment/pay/success"],
+      ["P06","รายการย้อนหลัง","/payment/history"],
+      ["P07","ตรวจสอบใบเสร็จ","/payment/history/demo"],
+      ["P08","เอกสารสัญญา","/payment/documents"],
+      ["P09","ยื่นคำขอปิดบัญชี","/payment/close-account"],
+    ],
+    "grp-contract": [
+      ["C01","สัญญา","/contracts"],
+      ["C02","รายละเอียดสัญญา","/contracts/demo"],
+    ],
+    "grp-profile": [
+      ["U01","โปรไฟล์","/profile"],
+      ["U02","บัญชีธนาคาร","/profile/banks"],
+      ["U03","เพิ่มบัญชีธนาคาร","/profile/banks/add"],
+      ["U08","แนะนำเพื่อน","/profile/referral"],
+      ["U09","แก้ไขรหัสผ่าน — OTP","/profile/password/otp"],
+      ["U10","แก้ไขรหัสผ่าน — ตั้งใหม่","/profile/password/new"],
+      ["U12","ตั้งค่าการแจ้งเตือน","/profile/notifications"],
+      ["U13","ภาษา","/profile/language"],
+      ["U14","ติดต่อเรา","/profile/contact"],
+      ["U15","Service VIP","/service-vip"],
+      ["U16","Service VIP — Email","/service-vip/email"],
+      ["U17","Service VIP — Call","/service-vip/call"],
+      ["U18","Service VIP — Meeting","/service-vip/meeting"],
+      ["U19","Service VIP — Handle Ticket","/service-vip/handle-ticket"],
+      ["U20","Service VIP — Support Case","/service-vip/support-case"],
+      ["U21","Service VIP — To-do","/service-vip/todo"],
+      ["U22","Service VIP — Upload Document","/service-vip/upload-document"],
+      ["U23","Service VIP — Grant Approval","/service-vip/grant-approval"],
+    ],
+  };
+
+  // Screens registered so far (kept in sync manually per phase).
+  const READY = new Set([
+    "/styleguide",
+    "/auth/login", "/auth/login/otp",
+    "/auth/register/phone", "/auth/register/otp", "/auth/register/password", "/auth/register/info", "/auth/register/survey", "/auth/register/success",
+    "/legal/terms", "/legal/privacy",
+    "/forgot/phone", "/forgot/otp", "/forgot/new-password",
+  ]);
+
+  for (const [groupId, items] of Object.entries(DATA)) {
+    const grid = document.getElementById(groupId);
+    grid.innerHTML = items.map(([id, name, route]) => {
+      const ready = READY.has(route);
+      return `<a class="fm-card${ready ? " is-ready" : ""}" href="index.html#${route}">
+        <span class="fm-id">${id}</span>
+        <span class="fm-name">${name}</span>
+        <span class="fm-status${ready ? " is-ready" : ""}"></span>
+      </a>`;
+    }).join("");
+  }
+</script>
+</body>
+</html>

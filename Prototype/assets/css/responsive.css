@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Responsive — 3 breakpoints per spec §7
+   < 768: mobile · 768–1023: tablet (centered column) · >=1024: sidebar + master-detail
+   ========================================================================== */
+
+/* ── Tablet: 768–1023 ────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .hero-card { padding: var(--sp-4xl); }
+  .segment-group { gap: var(--sp-md); }
+  .card-summary { padding: var(--sp-2xl); }
+}
+
+/* ── Desktop: >=1024 ─────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .header { padding: 0 var(--sp-3xl); }
+  .cta-bar { margin: 0; margin-top: var(--sp-3xl); border-radius: var(--r-2xl); border: 1px solid var(--line); position: static; }
+
+  /* Master-detail for list pages */
+  .master-detail { display: grid; grid-template-columns: 380px 1fr; gap: var(--sp-3xl); align-items: start; }
+  .master-detail__list { display: flex; flex-direction: column; gap: var(--sp-lg); max-height: calc(100dvh - 160px); overflow-y: auto; padding-right: var(--sp-sm); }
+  .master-detail__detail { position: sticky; top: calc(var(--header-height) + var(--sp-xl)); }
+  .master-detail__empty { display: flex; align-items: center; justify-content: center; min-height: 400px; color: var(--ink-400); }
+
+  .image-grid { grid-template-columns: repeat(5, 1fr); }
+  .otp-cell { width: 56px; height: 64px; }
+}
+
+/* ── Fine pointer: hover affordances only where meaningful ───────── */
+@media (hover: hover) {
+  .card-asset:hover { box-shadow: var(--shadow-lg); transition: box-shadow var(--t-base) var(--ease); }
+  .list-row:hover .list-row__title { color: var(--forest-900); }
+}
+
+/* ── Print safety (not a target but avoid breakage) ───────────────── */
+@media print {
+  .bottom-nav, .fab, .cta-bar { display: none; }
+}

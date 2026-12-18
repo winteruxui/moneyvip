@@ -1,0 +1,27 @@
+# Local Claude Code session config — not project content
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Large design/source binaries (too big for GitHub; kept locally / in Figma)
+*.pdf
+*.pptx
+*.zip
+*.fig
+*.ai
+Revamp/
+Old Design/
+
+# Loose screenshots in the root
+/*.png
+
+# Business documents (quotes, POs) — never publish
+*PO20*
+*UX-UI Cost*

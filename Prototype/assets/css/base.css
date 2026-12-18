@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Base — reset, typography, layout primitives
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-text-md);
+  line-height: var(--lh-text-md-th);
+  color: var(--ink-900);
+  background: #E7E3D9;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+html[lang="en"] body { line-height: var(--lh-text-md); }
+
+h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 2px;
+}
+
+/* ── Typography scale utility classes ─────────────────────────────── */
+.type-display-lg { font-family: var(--font-money); font-weight: 700; font-size: var(--fs-display-lg); line-height: var(--lh-display-lg-th); letter-spacing: -0.02em; }
+.type-display-md { font-family: var(--font-money); font-weight: 700; font-size: var(--fs-display-md); line-height: var(--lh-display-md-th); letter-spacing: -0.015em; }
+.type-display-sm { font-family: var(--font-money); font-weight: 700; font-size: var(--fs-display-sm); line-height: var(--lh-display-sm-th); letter-spacing: -0.01em; }
+.type-xl  { font-size: var(--fs-text-xl); line-height: var(--lh-text-xl-th); font-weight: 700; }
+.type-lg  { font-size: var(--fs-text-lg); line-height: var(--lh-text-lg-th); font-weight: 600; }
+.type-md  { font-size: var(--fs-text-md); line-height: var(--lh-text-md-th); font-weight: 400; }
+.type-sm  { font-size: var(--fs-text-sm); line-height: var(--lh-text-sm-th); font-weight: 400; }
+.type-xs  { font-size: var(--fs-text-xs); line-height: var(--lh-text-xs-th); font-weight: 400; letter-spacing: 0.01em; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+html[lang="en"] .type-display-lg { line-height: var(--lh-display-lg); }
+html[lang="en"] .type-display-md { line-height: var(--lh-display-md); }
+html[lang="en"] .type-display-sm { line-height: var(--lh-display-sm); }
+html[lang="en"] .type-xl { line-height: var(--lh-text-xl); }
+html[lang="en"] .type-lg { line-height: var(--lh-text-lg); }
+html[lang="en"] .type-md { line-height: var(--lh-text-md); }
+html[lang="en"] .type-sm { line-height: var(--lh-text-sm); }
+html[lang="en"] .type-xs { line-height: var(--lh-text-xs); }
+
+/* ── Text color utilities ──────────────────────────────────────────── */
+.ink-900 { color: var(--ink-900); }
+.ink-700 { color: var(--ink-700); }
+.ink-600 { color: var(--ink-600); }
+.ink-500 { color: var(--ink-500); }
+.ink-400 { color: var(--ink-400); }
+.ink-on-brand { color: var(--ink-on-brand); }
+.gold-text { color: var(--gold-text); }
+
+/* ── Layout primitives ─────────────────────────────────────────────── */
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; flex-direction: row; align-items: center; }
+.gap-xs { gap: var(--sp-xs); }
+.gap-sm { gap: var(--sp-sm); }
+.gap-md { gap: var(--sp-md); }
+.gap-lg { gap: var(--sp-lg); }
+.gap-xl { gap: var(--sp-xl); }
+.gap-2xl { gap: var(--sp-2xl); }
+.gap-3xl { gap: var(--sp-3xl); }
+
+.spread { justify-content: space-between; }
+.center { justify-content: center; align-items: center; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ── Device frame (iOS chrome: status bar + home indicator) ─────────
+   Fixed 390×844 canvas, centered on a neutral backdrop. On real small
+   screens (<=430px) the bezel/shadow drop away and the frame fills the
+   viewport edge-to-edge, but the status bar and home indicator stay —
+   they're part of the screen design, not a decorative mockup-only prop. */
+.device-frame {
+  position: relative;
+  width: var(--device-width);
+  height: var(--device-height);
+  max-height: 100dvh;
+  background: var(--bg-app);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateZ(0); /* becomes containing block for position:fixed descendants */
+}
+
+@media (min-width: 431px) {
+  body { padding: var(--sp-4xl) var(--sp-xl); }
+  .device-frame {
+    border-radius: 48px;
+    box-shadow: 0 30px 60px -15px rgba(10, 13, 18, 0.35), 0 0 0 10px #111214, 0 0 0 12px #2c2f33;
+  }
+}
+
+@media (max-width: 430px) {
+  .device-frame { width: 100vw; height: 100dvh; max-height: none; }
+}
+
+.statusbar {
+  flex: 0 0 var(--statusbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-2xl) 0 var(--sp-3xl);
+  background: var(--bg-app);
+  color: var(--ink-900);
+  z-index: 70;
+}
+
+.statusbar__time { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+.statusbar__icons { display: flex; align-items: center; gap: var(--sp-sm); }
+
+.home-indicator {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90; /* floats above bottom-nav, same as real iOS overlay behavior */
+  pointer-events: none;
+}
+.home-indicator__bar {
+  width: 134px;
+  height: 5px;
+  border-radius: var(--r-full);
+  background: var(--ink-900);
+  opacity: 0.85;
+}
+
+/* ── App shell ─────────────────────────────────────────────────────── */
+.app-shell {
+  flex: 1 1 auto;
+  min-height: 0; /* let app-content's own overflow-y do the scrolling */
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(var(--nav-height) + var(--homeindicator-zone) + var(--sp-md));
+  width: 100%;
+}
+
+.app-content.no-nav-pad { padding-bottom: calc(var(--homeindicator-zone) + var(--sp-lg)); }
+
+.page-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--sp-xl);
+}
+
+@media (min-width: 768px) {
+  .page-container { max-width: var(--content-max); padding: 0 var(--sp-2xl); }
+}
+
+@media (min-width: 1024px) {
+  .app-shell { flex-direction: row; }
+  .app-content { padding-bottom: var(--sp-3xl); padding-left: var(--sidebar-width); }
+  .page-container.wide { max-width: var(--desktop-max); }
+}
+
+/* ── Horizontal scroll guard for tables ───────────────────────────── */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+.scroll-x::after {
+  content: "";
+  position: sticky;
+  top: 0; right: 0;
+  display: block;
+  width: 24px; height: 100%;
+  margin-left: -24px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--bg-raised));
+  float: right;
+}
+
+/* ── Section rhythm ────────────────────────────────────────────────── */
+.section { margin-top: var(--sp-3xl); }
+.section:first-child { margin-top: 0; }
+.section-title {
+  font-size: var(--fs-text-xl);
+  line-height: var(--lh-text-xl-th);
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-bottom: var(--sp-lg);
+}

@@ -1,0 +1,124 @@
+/* ==========================================================================
+   MoneyVIP Design Tokens
+   Source: Brand Book (20260730_MNV_BrandBook.pdf) + Figma CCWz7GqItJmr2yQLohpQCJ
+   See ../../docs/specs/2026-08-10-moneyvip-seller-redesign.md §2
+   ========================================================================== */
+
+:root {
+  /* ── Brand — forest ─────────────────────────────────────────────── */
+  --forest-900: #0D2A24;
+  --forest-800: #0F2E28;
+  --forest-700: #10312B;
+  --forest-500: #546B67;
+  --forest-100: rgba(50, 78, 73, 0.10);
+
+  /* ── Gold (primary action) ──────────────────────────────────────── */
+  --gold-100: #ECE2D1;
+  --gold-300: #FEDBA1;
+  --gold-400: #F1CD91;
+  --gold-500: #E0BC7C;
+  --gold-600: #BD9A5F;
+  --gold-700: #A28451;
+  --gold-800: #6C5836;
+  --gold-900: #514228;
+  --gold-text: #FFDC9F;
+
+  /* ── Support ─────────────────────────────────────────────────────── */
+  --olive-700: #899F61;
+  --olive-900: #4D5A31;
+  --leaf-300:  #C0DF88;
+
+  /* ── Surface ─────────────────────────────────────────────────────── */
+  --bg-app:    #F2EEE7;
+  --bg-raised: #FCFCFC;
+  --bg-subtle: #FAFAF9;
+  --bg-muted:  #F5F5F4;
+  --bg-white:  #FFFFFF;
+
+  /* ── Ink ─────────────────────────────────────────────────────────── */
+  --ink-900: #231F20;
+  --ink-700: #44403C;
+  --ink-600: #57534E;
+  --ink-500: #79716B;
+  --ink-400: #A9A29D;
+  --ink-on-brand: #FFFFFF;
+
+  /* ── Line ────────────────────────────────────────────────────────── */
+  --line-strong: #D5D7DA;
+  --line:        #E9EAEB;
+  --line-button: #D7D3D0;
+
+  /* ── Status ──────────────────────────────────────────────────────── */
+  --success: #899F61;      --success-bg: #EDF3E0;   --success-ink: #0D2A24;
+  --pending: #BD9A5F;      --pending-bg: #ECE2D1;   --pending-ink: #6C5836;
+  --danger:  #F04438;      --danger-bg:  #FEE4E2;   --danger-ink:  #912018;
+  --info:    #546B67;      --info-bg:    #E8EDEC;   --info-ink:    #0D2A24;
+
+  /* ── Alpha ───────────────────────────────────────────────────────── */
+  --alpha-white-10: rgba(255,255,255,0.10);
+  --alpha-white-30: rgba(255,255,255,0.30);
+  --alpha-black-40: rgba(10,13,18,0.40);
+
+  /* ── Gradients ───────────────────────────────────────────────────── */
+  --gradient-gold: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 52%, var(--gold-500) 100%);
+  --gradient-hero: linear-gradient(115deg, var(--forest-800) 0%, #2F524A 55%, var(--forest-800) 100%);
+
+  /* ── Typography ──────────────────────────────────────────────────── */
+  --font-display: "Helvetica Neue World", "Helvetica Neue", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-ui:      "Helvetica Neue World", "Helvetica Neue", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-money:   var(--font-display);
+
+  --fs-display-lg: 36px;  --lh-display-lg: 44px;  --lh-display-lg-th: 52px;
+  --fs-display-md: 30px;  --lh-display-md: 38px;  --lh-display-md-th: 44px;
+  --fs-display-sm: 24px;  --lh-display-sm: 32px;  --lh-display-sm-th: 38px;
+  --fs-text-xl: 20px;     --lh-text-xl: 28px;      --lh-text-xl-th: 32px;
+  --fs-text-lg: 18px;     --lh-text-lg: 26px;      --lh-text-lg-th: 30px;
+  --fs-text-md: 16px;     --lh-text-md: 24px;      --lh-text-md-th: 26px;
+  --fs-text-sm: 14px;     --lh-text-sm: 20px;      --lh-text-sm-th: 22px;
+  --fs-text-xs: 12px;     --lh-text-xs: 18px;      --lh-text-xs-th: 20px;
+
+  /* ── Spacing ─────────────────────────────────────────────────────── */
+  --sp-xxs: 2px;  --sp-xs: 4px;   --sp-sm: 6px;   --sp-md: 8px;
+  --sp-lg: 12px;  --sp-xl: 16px;  --sp-2xl: 20px; --sp-3xl: 24px;
+  --sp-4xl: 32px; --sp-5xl: 40px; --sp-6xl: 56px;
+
+  /* ── Radius ──────────────────────────────────────────────────────── */
+  --r-md: 8px;
+  --r-xl: 12px;
+  --r-2xl: 16px;
+  --r-3xl: 20px;
+  --r-full: 9999px;
+
+  /* ── Shadow ──────────────────────────────────────────────────────── */
+  --shadow-md: 0 2px 4px -2px rgba(10,13,18,0.06), 0 4px 6px -1px rgba(10,13,18,0.10);
+  --shadow-lg: 0 2px 2px -1px rgba(10,13,18,0.04), 0 4px 6px -2px rgba(10,13,18,0.03), 0 12px 16px -4px rgba(10,13,18,0.08);
+  --shadow-xl: 0 3px 3px -1.5px rgba(10,13,18,0.04), 0 8px 8px -4px rgba(10,13,18,0.03), 0 20px 24px -4px rgba(10,13,18,0.08);
+
+  /* ── Motion ──────────────────────────────────────────────────────── */
+  --ease: cubic-bezier(.2,.8,.3,1);
+  --t-fast: 140ms;
+  --t-base: 220ms;
+  --t-slow: 320ms;
+
+  /* ── Layout ──────────────────────────────────────────────────────── */
+  --nav-height: 64px;
+  --header-height: 56px;
+  --content-max: 560px;
+  --desktop-max: 1120px;
+  --sidebar-width: 240px;
+  --touch-min: 44px;
+
+  /* ── Device frame (iOS chrome) ──────────────────────────────────── */
+  --device-width: 390px;
+  --device-height: 844px;
+  --statusbar-height: 47px;
+  --homeindicator-zone: 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-base: 1ms;
+    --t-slow: 1ms;
+  }
+}
